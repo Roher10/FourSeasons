@@ -1,0 +1,28 @@
+import "./globals.css";
+import { StoreProvider } from "@/lib/store";
+import { StatusBar, TabBar } from "@/components/Chrome";
+
+export const metadata = {
+  title: "Four Seasons",
+  description: "Four Seasons Hotel — booking and digital key",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <StoreProvider>
+          <div className="stage">
+            <div className="phone">
+              <div className="screen">
+                <StatusBar />
+                <div className="content">{children}</div>
+                <TabBar />
+              </div>
+            </div>
+          </div>
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}
